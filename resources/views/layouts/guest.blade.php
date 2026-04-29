@@ -7,24 +7,30 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=manrope:400,500,600,700,800&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
+    <body>
+        <main class="min-vh-100 d-flex align-items-center py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-10 col-lg-6 col-xl-5">
+                        <div class="auth-card p-4 p-lg-5">
+                            <div class="text-center mb-4">
+                                <a href="{{ url('/') }}" class="text-decoration-none">
+                                    <span class="badge rounded-pill role-badge px-3 py-2 mb-3">Study System</span>
+                                    <h1 class="h2 section-title mb-2 text-dark">Welcome back</h1>
+                                </a>
+                                <p class="text-body-secondary mb-0">Sign in and keep your learning space moving.</p>
+                            </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+                            {{ $slot }}
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </main>
     </body>
 </html>

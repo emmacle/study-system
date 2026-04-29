@@ -1,1 +1,113 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+    --ss-primary: #0f766e;
+    --ss-primary-rgb: 15, 118, 110;
+    --ss-accent: #f59e0b;
+    --ss-surface: #ffffff;
+    --ss-muted: #5f6c7b;
+    --ss-border: rgba(15, 23, 42, 0.08);
+    --ss-bg: radial-gradient(circle at top left, rgba(var(--ss-primary-rgb), 0.14), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.12), transparent 28%),
+        linear-gradient(180deg, #f7fafc 0%, #eef4f7 100%);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--ss-bg);
+    color: #102033;
+    font-family: 'Manrope', sans-serif;
+}
+
+.navbar-brand {
+    letter-spacing: -0.03em;
+}
+
+.page-shell {
+    padding-block: 2rem 3rem;
+}
+
+.hero-card,
+.auth-card,
+.dashboard-card,
+.profile-card {
+    border: 1px solid var(--ss-border);
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(12px);
+}
+
+.hero-card {
+    overflow: hidden;
+}
+
+.hero-tint {
+    background: linear-gradient(135deg, rgba(var(--ss-primary-rgb), 0.12), rgba(245, 158, 11, 0.16));
+}
+
+.section-title {
+    letter-spacing: -0.04em;
+}
+
+.role-badge {
+    background-color: rgba(var(--ss-primary-rgb), 0.12);
+    color: var(--ss-primary);
+}
+
+.avatar-circle {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(var(--ss-primary-rgb), 0.12);
+    color: var(--ss-primary);
+    font-weight: 700;
+}
+
+.avatar-preview {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 1rem;
+    object-fit: cover;
+}
+
+.dashboard-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.1);
+}
+
+.metric-number {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.soft-panel {
+    border: 1px dashed rgba(var(--ss-primary-rgb), 0.24);
+    border-radius: 1rem;
+    background: rgba(var(--ss-primary-rgb), 0.05);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--ss-primary);
+    --bs-btn-border-color: var(--ss-primary);
+    --bs-btn-hover-bg: #0b5f59;
+    --bs-btn-hover-border-color: #0b5f59;
+    --bs-btn-active-bg: #094c47;
+    --bs-btn-active-border-color: #094c47;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--ss-primary);
+    --bs-btn-border-color: rgba(var(--ss-primary-rgb), 0.35);
+    --bs-btn-hover-bg: var(--ss-primary);
+    --bs-btn-hover-border-color: var(--ss-primary);
+}

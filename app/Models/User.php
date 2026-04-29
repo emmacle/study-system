@@ -3,10 +3,12 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserRole;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
@@ -21,6 +23,8 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role',
+        'avatar',
         'password',
     ];
 
@@ -44,6 +48,44 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
         ];
+    }
+
+    public function hasRole(UserRole|string $role): bool
+    {
+        $role = is_string($role) ? UserRole::from($role) : $role;
+
+        return $this->role === $role;
+    }
+
+    public function isStudent(): bool
+    {
+        return $this->hasRole(UserRole::STUDENT);
+    }
+
+    public function isTutor(): bool
+    {
+        return $this->hasRole(UserRole::TUTOR);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(UserRole::ADMIN);
+    }
+
+    public function dashboardRouteName(): string
+    {
+        return ($this->role ?? UserRole::STUDENT)->dashboardRouteName();
+    }
+
+    public function dashboardPath(): string
+    {
+        return route($this->dashboardRouteName(), absolute: false);
+    }
+
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar ? Storage::url($this->avatar) : null;
     }
 }
