@@ -20,6 +20,11 @@
                         Profile
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('groups.*') ? 'active' : '' }}" href="{{ route('groups.index') }}">
+                        Groups
+                    </a>
+                </li>
             </ul>
 
             <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3">
